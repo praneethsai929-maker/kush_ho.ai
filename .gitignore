@@ -1,0 +1,52 @@
+# =========================
+# Python & Environments
+# =========================
+venv/
+env/
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# =========================
+# Project Specific
+# =========================
+# Ignore recorded workflows, but keep the folder structure intact
+recordings/*.json
+!recordings/.gitkeep
+
+# =========================
+# Playwright
+# =========================
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# =========================
+# Databases / AI Memory
+# =========================
+# ChromaDB local storage (Phase 9/10)
+chroma_db/
+.chroma/
+
+# SQLite fallbacks or local Postgres dumps
+*.sqlite3
+*.db
+*.sql
+
+# =========================
+# IDEs & Editor Files
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS Generated Files
+# =========================
+Thumbs.db
+.DS_Store
