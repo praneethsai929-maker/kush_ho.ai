@@ -4,14 +4,12 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 
-# Resolve absolute paths to ensure the .env file is found safely
 script_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(script_dir)
 env_path = os.path.join(project_root, ".env")
 load_dotenv(dotenv_path=env_path)
 
 class HealedSelector(BaseModel):
-    """The structured schema for our repaired UI selector."""
     new_selector: str = Field(description="The newly generated, valid CSS selector targeting the correct element.")
     confidence: int = Field(description="Confidence score from 0-100 that this selector targets the right element.")
     explanation: str = Field(description="Brief reasoning of why this element matches the original semantic intent.")
@@ -22,10 +20,9 @@ class RecoveryAgent:
         if not api_key:
             raise ValueError(f"❌ GEMINI_API_KEY is missing! Check your .env file at {project_root}")
 
-        # Initialize Gemini using the stable 1.5-flash model
         self.llm = ChatGoogleGenerativeAI(
             model="gemini-2.5-flash", 
-            temperature=0.1, # Low temperature for analytical precision
+            temperature=0.1,
             api_key=api_key
         ).with_structured_output(HealedSelector)
         
@@ -44,13 +41,12 @@ class RecoveryAgent:
         ])
 
     def heal_selector(self, broken_selector: str, intent: str, dom_snippet: str) -> HealedSelector:
-        """
-        Analyzes the broken state and generates a healed selector.
-        """
         chain = self.prompt | self.llm
-        result = chain.invoke({
-            "broken_selector": broken_selector,
-            "intent": intent,
-            "dom_snippet": dom_snippet
-        })
-        return result
+        return chain.invoke(
+            {
+                "broken_selector": broken_selector,
+                "intent": intent,
+                "dom_snippet": dom_snippet
+            },
+            config={"run_name": "Phase5_Self_Healing"}  # LangSmith Tag
+        )

@@ -91,6 +91,6 @@ class UnifiedTestOrchestrator:
         print("📊 Orchestrator Summary: Pipeline complete. All errors healed autonomously.")
 
 if __name__ == "__main__":
-    test_suite_file = "sreach_test_semantic.json"
+    test_suite_file = os.path.join("recordings", "sreach_test_semantic.json")
     orchestrator = UnifiedTestOrchestrator()
     orchestrator.run_workflow(test_suite_file)

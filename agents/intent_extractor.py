@@ -4,39 +4,24 @@ import time
 from pydantic import BaseModel, Field
 from typing import List
 from dotenv import load_dotenv
-
-# --- GOOGLE GEN AI IMPORTS ---
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import PromptTemplate
 
-# 1. Resolve absolute paths to ensure the .env file is found from any directory
-script_dir = os.path.dirname(os.path.abspath(__file__))  # location of intent_extractor.py (agents/)
-project_root = os.path.dirname(script_dir)               # location of the project root
+script_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(script_dir)
 env_path = os.path.join(project_root, ".env")
-
-print(f"DEBUG: Looking for .env file at: {env_path}")
-print(f"DEBUG: Does .env file exist? {os.path.exists(env_path)}")
-
-# Load the environment variables from the verified path
 load_dotenv(dotenv_path=env_path)
 
-# 2. Define the structured Pydantic schema for Gemini's output
 class SemanticIntent(BaseModel):
-    """The structured schema we force the LLM to return."""
-    purpose: str = Field(..., description="The semantic intent of the action, e.g., 'submit_login', 'enter_password', 'search_product'")
-    fallback_labels: List[str] = Field(..., description="A list of 2-3 visual text labels or ARIA labels that could identify this element on the screen")
+    purpose: str = Field(..., description="The semantic intent of the action.")
+    fallback_labels: List[str] = Field(..., description="A list of 2-3 visual text labels or ARIA labels.")
 
 class IntentExtractor:
     def __init__(self):
         api_key = os.getenv("GEMINI_API_KEY")
-        
         if not api_key:
-            print("\nDEBUG: Python environment variables available:")
-            print(list(os.environ.keys())[:10])
             raise ValueError(f"❌ GEMINI_API_KEY is missing! Ensure your file is named exactly '.env' at: {project_root}")
 
-        # Initialize Gemini using the stable 1.5-flash model to mitigate free-tier constraints
-        # Temperature is set to 0 for strict analytical JSON extraction
         self.llm = ChatGoogleGenerativeAI(
             model="gemini-2.5-flash", 
             temperature=0,
@@ -52,14 +37,15 @@ class IntentExtractor:
         )
 
     def extract_intent(self, raw_action):
-        print(f"Analyzing raw selector: {raw_action['selector']} ...")
-        
         chain = self.prompt | self.llm
-        result = chain.invoke({
-            "action": raw_action["action"],
-            "target": raw_action["target"],
-            "selector": raw_action["selector"]
-        })
+        result = chain.invoke(
+            {
+                "action": raw_action["action"],
+                "target": raw_action["target"],
+                "selector": raw_action["selector"]
+            },
+            config={"run_name": "Phase3_Intent_Extractor"}  # LangSmith Tag
+        )
         
         return {
             "action": raw_action["action"],
@@ -70,17 +56,17 @@ class IntentExtractor:
         }
 
     def process_workflow(self, test_name):
-        input_file = os.path.join("recordings", f"{test_name}.json")
-        output_file = os.path.join("recordings", f"{test_name}_semantic.json")
+        input_file = os.path.join(project_root, "recordings", f"{test_name}.json")
+        output_file = os.path.join(project_root, "recordings", f"{test_name}_semantic.json")
 
         if not os.path.exists(input_file):
-            print(f"❌ Error: {input_file} not found. Did you record it yet?")
+            print(f"❌ Error: {input_file} not found.")
             return
 
         with open(input_file, "r", encoding="utf-8") as f:
             raw_actions = json.load(f)
 
-        print(f"\n🧠 Abstracting {len(raw_actions)} raw actions into semantic intents via Gemini...")
+        print(f"\n🧠 Abstracting {len(raw_actions)} raw actions into semantic intents...")
         
         semantic_workflow = []
         for action in raw_actions:
@@ -90,36 +76,19 @@ class IntentExtractor:
             
             while not success and retry_count < max_retries:
                 try:
-                    # Execute extraction step
                     semantic_action = self.extract_intent(action)
                     semantic_workflow.append(semantic_action)
                     success = True
-                    
-                    # Essential 4-second delay between steps to respect free tier rate limits
                     time.sleep(4) 
-                    
                 except Exception as e:
-                    # Intercept rate limit errors and execute backoff logic
                     if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
                         retry_count += 1
-                        wait_time = retry_count * 15  # Incremental backoff (15s, 30s, etc.)
-                        print(f"\n Rate limit hit! Free tier quota exhausted. Waiting {wait_time} seconds before retry ({retry_count}/{max_retries})...")
+                        wait_time = retry_count * 15
+                        print(f"\n Rate limit hit! Waiting {wait_time}s ({retry_count}/{max_retries})...")
                         time.sleep(wait_time)
                     else:
-                        print(f"❌ Unexpected error processing action: {e}")
                         raise e
             
             if not success:
-                print(f"❌ Failed to process action after {max_retries} retries due to strict rate limiting.")
+                print("❌ Failed to process action due to strict rate limiting.")
                 return
-
-        with open(output_file, "w", encoding="utf-8") as f:
-            json.dump(semantic_workflow, f, indent=2)
-
-        print(f"\n✅ Semantic workflow successfully saved to: {output_file}")
-
-if __name__ == "__main__":
-    test_case = input("Enter the name of the test case to abstract (e.g., saucedemo_login): ").strip()
-    if test_case:
-        extractor = IntentExtractor()
-        extractor.process_workflow(test_case)
