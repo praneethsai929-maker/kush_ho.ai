@@ -16,6 +16,8 @@ __pycache__/
 # Ignore recorded workflows, but keep the folder structure intact
 recordings/*.json
 !recordings/.gitkeep
+ui/screenshots/*.png
+!ui/screenshots/.gitkeep
 
 # =========================
 # Playwright
