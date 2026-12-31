@@ -21,8 +21,9 @@ class DataGenerationAgent:
             raise ValueError("GEMINI_API_KEY not found in environment variables.")
         
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash",
             temperature=0.2, 
+            max_retries=1,
             api_key=api_key
         ).with_structured_output(RegeneratedTestData)
         
@@ -41,12 +42,32 @@ class DataGenerationAgent:
         ])
 
     def generate_remediation_data(self, test_context: str, failed_fields: list, error_message: str) -> RegeneratedTestData:
-        chain = self.prompt_template | self.llm
-        return chain.invoke(
-            {
-                "test_context": test_context,
-                "failed_fields": ", ".join(failed_fields),
-                "error_message": error_message
-            },
-            config={"run_name": "Phase4_Data_Remediation"}  # LangSmith Tag
-        )
+        try:
+            chain = self.prompt_template | self.llm
+            return chain.invoke(
+                {
+                    "test_context": test_context,
+                    "failed_fields": ", ".join(failed_fields),
+                    "error_message": error_message
+                },
+                config={"run_name": "Phase4_Data_Remediation"}  # LangSmith Tag
+            )
+        except Exception as e:
+            err_str = str(e)
+            if "429" in err_str or "quota" in err_str.lower() or "limit" in err_str.lower() or "RESOURCE_EXHAUSTED" in err_str:
+                import random
+                updated = {}
+                for f in failed_fields:
+                    if f == "email":
+                        updated["email"] = f"qa_user_{random.randint(10000, 99999)}@company.com"
+                    elif f == "username":
+                        updated["username"] = f"qa_user_{random.randint(10000, 99999)}"
+                    elif f == "password":
+                        updated["password"] = f"SecureP@ssw0rd{random.randint(100, 999)}!"
+                    else:
+                        updated[f] = f"fallback_val_{random.randint(10, 99)}"
+                return RegeneratedTestData(
+                    rationale=f"⚠️ [Rate Limit Fallback] Synthesized unique values locally due to Gemini quota exhaustion (429). Original error: {err_str}",
+                    updated_fields=updated
+                )
+            raise e
