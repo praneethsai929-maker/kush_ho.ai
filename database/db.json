@@ -1,0 +1,226 @@
+{
+  "workflows": [
+    {
+      "test_case_name": "e2e_purchase_validation_test",
+      "starting_url": "http://localhost:8000/mock-app",
+      "context": "Demonstrates user registration, product searching, coupon entry, and checkout validation.",
+      "actions": [
+        {
+          "step": 0,
+          "value": "coder_praneeth@company.com",
+          "intent": "Enter registration email address",
+          "selector": "input#register-email"
+        },
+        {
+          "step": 1,
+          "value": "secret123",
+          "intent": "Enter account password",
+          "selector": "input#register-password"
+        },
+        {
+          "step": 2,
+          "value": "",
+          "intent": "Submit the registration form",
+          "selector": "button.btn-submit-main"
+        },
+        {
+          "step": 3,
+          "value": "Artificial Intelligence",
+          "intent": "Enter query in search input",
+          "selector": "input#search-box"
+        },
+        {
+          "step": 4,
+          "value": "",
+          "intent": "Click search submit button",
+          "selector": "button.search-btn"
+        },
+        {
+          "step": 5,
+          "value": "SAVE50",
+          "intent": "Enter coupon promo code",
+          "selector": "input#coupon-code"
+        },
+        {
+          "step": 6,
+          "value": "",
+          "intent": "Click Apply coupon button",
+          "selector": "button.coupon-btn"
+        },
+        {
+          "step": 7,
+          "value": "",
+          "intent": "Proceed to checkout and complete purchase",
+          "selector": "a#checkout-btn"
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "raw_text": "",
+    "rules": []
+  },
+  "reports": [
+    {
+      "id": "run_1783624023",
+      "workflow_name": "e2e_purchase_validation_test",
+      "timestamp": "2026-07-10T00:37:03.392183",
+      "status": "PASS",
+      "steps": [
+        {
+          "step": 0,
+          "intent": "Enter registration email address",
+          "selector_used": "input#register-email",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": "coder_praneeth@company.com"
+        },
+        {
+          "step": 1,
+          "intent": "Enter account password",
+          "selector_used": "input#register-password",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": "secret123"
+        },
+        {
+          "step": 2,
+          "intent": "Submit the registration form",
+          "selector_used": "button.btn-submit-main",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": true,
+          "value_used": ""
+        },
+        {
+          "step": 3,
+          "intent": "Enter query in search input",
+          "selector_used": "input#search-box",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": "Artificial Intelligence"
+        },
+        {
+          "step": 4,
+          "intent": "Click search submit button",
+          "selector_used": "button.search-btn",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": ""
+        },
+        {
+          "step": 5,
+          "intent": "Enter coupon promo code",
+          "selector_used": "input#coupon-code",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": "SAVE50"
+        },
+        {
+          "step": 6,
+          "intent": "Click Apply coupon button",
+          "selector_used": "button.coupon-btn",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": ""
+        },
+        {
+          "step": 7,
+          "intent": "Proceed to checkout and complete purchase",
+          "selector_used": "a#checkout-btn",
+          "status": "SUCCESS",
+          "healed": false,
+          "healed_details": null,
+          "data_remediated": false,
+          "value_used": ""
+        }
+      ],
+      "logs": [
+        "[00:35:46] Navigating to http://localhost:8000/mock-app...",
+        "[00:35:47] ▶️ Step 0: [Enter registration email address]",
+        "[00:35:47] 🔍 Locating selector: `input#register-email`",
+        "[00:35:47] ✍️ Typing value: 'coder_praneeth@company.com'",
+        "[00:35:48] ▶️ Step 1: [Enter account password]",
+        "[00:35:48] 🔍 Locating selector: `input#register-password`",
+        "[00:35:48] ✍️ Typing value: 'secret123'",
+        "[00:35:49] ▶️ Step 2: [Submit the registration form]",
+        "[00:35:49] 🔍 Locating selector: `button.btn-submit-main`",
+        "[00:35:49] 🖱️ Clicking element.",
+        "[00:35:49] ⚠️ DOM indicates a test data constraint/validation error!",
+        "[00:35:49] 🧬 Calling Data Generation Agent to remediate `email`...",
+        "[00:36:25] 🧬 Data Agent Remediation Successful! Rationale: ⚠️ [Rate Limit Fallback] Synthesized unique values locally due to Gemini quota exhaustion (429). Original error: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 33.568305594s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}",
+        "[00:36:25]    ↳ New Value: `qa_user_64761@company.com`",
+        "[00:36:25] 🧬 Autofilling remediated email into `input#register-email`...",
+        "[00:36:25] 🧬 Refilling sibling input `input#register-password` to ensure form completeness...",
+        "[00:36:25] 🚀 Re-clicking submit button after data remediation...",
+        "[00:36:26] ▶️ Step 3: [Enter query in search input]",
+        "[00:36:26] 🔍 Locating selector: `input#search-box`",
+        "[00:36:26] ✍️ Typing value: 'Artificial Intelligence'",
+        "[00:36:26] ▶️ Step 4: [Click search submit button]",
+        "[00:36:26] 🔍 Locating selector: `button.search-btn`",
+        "[00:36:26] 🖱️ Clicking element.",
+        "[00:36:26] ▶️ Step 5: [Enter coupon promo code]",
+        "[00:36:26] 🔍 Locating selector: `input#coupon-code`",
+        "[00:36:26] ✍️ Typing value: 'SAVE50'",
+        "[00:36:27] ▶️ Step 6: [Click Apply coupon button]",
+        "[00:36:27] 🔍 Locating selector: `button.coupon-btn`",
+        "[00:36:27] 🖱️ Clicking element.",
+        "[00:36:27] ▶️ Step 7: [Proceed to checkout and complete purchase]",
+        "[00:36:27] 🔍 Locating selector: `a#checkout-btn`",
+        "[00:36:27] 🖱️ Clicking element.",
+        "[00:36:27] 📸 Captured final screenshot to ui\\screenshots\\e2e_purchase_validation_test_1783623943.png",
+        "[00:36:27] 🏁 Running Validation Engine..."
+      ],
+      "healed_selectors_count": 0,
+      "data_regenerations": [
+        {
+          "step": 2,
+          "field": "email",
+          "old_val": "",
+          "new_val": "qa_user_64761@company.com",
+          "rationale": "⚠️ [Rate Limit Fallback] Synthesized unique values locally due to Gemini quota exhaustion (429). Original error: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 33.568305594s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}"
+        }
+      ],
+      "screenshot": "/screenshots/e2e_purchase_validation_test_1783623943.png",
+      "validation": {
+        "level1": {
+          "status": "PASS",
+          "errors": []
+        },
+        "level2": {
+          "status": "PASS",
+          "results": []
+        },
+        "level3": {
+          "status": "PASS",
+          "explanation": "⚠️ [Rate Limit Fallback] Gemini quota exceeded (429), but semantic checkout page was verified via fallback keywords. (URL: http://localhost:8000/mock-app/payment-success)"
+        }
+      }
+    }
+  ],
+  "memory": {
+    "healed_selectors": {},
+    "generated_data": [
+      {
+        "context": "signup_email",
+        "fields": {
+          "email": "qa_user_64761@company.com"
+        },
+        "rationale": "⚠️ [Rate Limit Fallback] Synthesized unique values locally due to Gemini quota exhaustion (429). Original error: Error calling model 'gemini-2.5-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 33.568305594s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '33s'}]}}"
+      }
+    ]
+  }
+}
