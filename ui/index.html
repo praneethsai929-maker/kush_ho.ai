@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous QA Engineer - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <h2>KushoQA</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard & Controls
+                </button>
+                <button class="nav-item" data-tab="workflows">
+                    <span class="nav-icon">⚙️</span> UI Workflows
+                </button>
+                <button class="nav-item" data-tab="requirements">
+                    <span class="nav-icon">📄</span> Product Specs
+                </button>
+                <button class="nav-item" data-tab="reports">
+                    <span class="nav-icon">📋</span> Test Reports
+                </button>
+                <button class="nav-item" data-tab="memory">
+                    <span class="nav-icon">🧠</span> Agent Memory
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/mock-app" target="_blank" class="mock-app-btn">🔗 Open Target Mock App</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <h1>Adaptive AI UI Testing Platform</h1>
+                <div class="header-status">
+                    <span class="status-dot green"></span>
+                    <span class="status-text">Gemini-2.5-Flash Online</span>
+                </div>
+            </header>
+
+            <!-- Tab: Dashboard & Controls -->
+            <section id="tab-dashboard" class="tab-content active">
+                <div class="grid-2">
+                    <!-- Left: Control Panel -->
+                    <div class="glass-card">
+                        <h3>Mock App Failure Injection Controller</h3>
+                        <p class="card-desc">Inject failures to test selector healing, data generation, and requirement checking in real-time.</p>
+                        
+                        <div class="control-group">
+                            <div class="control-item">
+                                <div class="control-text">
+                                    <label class="control-title">Mutate Selectors (Stage 7)</label>
+                                    <span class="control-desc">Changes input IDs & button classes. Tests Gemini's DOM healing.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-break-selectors">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="control-item">
+                                <div class="control-text">
+                                    <label class="control-title">Corrupt Coupon Calculations (Level 2)</label>
+                                    <span class="control-desc">Forces 'SCAM' coupon to increase price. Triggers math violation.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-scam-coupon">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="control-item">
+                                <div class="control-text">
+                                    <label class="control-title">Redirect Loop Checkouts (Level 3)</label>
+                                    <span class="control-desc">Redirects checkout back to signup page. Triggers semantic violation.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-redirect-loop">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quick Run & Recording -->
+                    <div class="glass-card">
+                        <h3>Trigger Test Run</h3>
+                        <p class="card-desc">Execute recorded QA test suites autonomously or record a new flow.</p>
+                        
+                        <div class="run-selector-group">
+                            <label for="select-workflow">Select UI Workflow</label>
+                            <select id="select-workflow" class="form-input">
+                                <option value="">-- Loading Workflows --</option>
+                            </select>
+                            
+                            <button id="btn-run-execution" class="btn btn-primary" disabled>⚡ Run Autonomous Test</button>
+                        </div>
+                        
+                        <hr class="card-divider">
+                        
+                        <h3>Record New Test Workflow</h3>
+                        <div class="record-group">
+                            <input type="text" id="record-test-name" class="form-input" placeholder="Test Case Name (e.g., cart_validation)">
+                            <input type="text" id="record-url" class="form-input" placeholder="Starting URL" value="http://localhost:8000/mock-app">
+                            <button id="btn-start-record" class="btn btn-accent">🔴 Start Recording Session</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Execution Console Log -->
+                <div id="execution-console-card" class="glass-card mt-3 hidden">
+                    <div class="console-header">
+                        <h3>Live Orchestration Console Logs</h3>
+                        <span id="execution-status-badge" class="badge badge-running">RUNNING</span>
+                    </div>
+                    <div id="console-logs" class="console-body">
+                        <!-- Logs streamed here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: UI Workflows -->
+            <section id="tab-workflows" class="tab-content">
+                <div class="glass-card">
+                    <h3>Abstracted Semantic Workflows</h3>
+                    <p class="card-desc">Workflows generated from demonstrations, mapped directly to semantic goals to survive UI mutations.</p>
+                    
+                    <div class="workflows-list" id="workflows-container">
+                        <!-- Loaded workflows list -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Product Specs -->
+            <section id="tab-requirements" class="tab-content">
+                <div class="grid-2">
+                    <!-- Left Editor -->
+                    <div class="glass-card">
+                        <h3>Requirement Document Parsing (Stage 8)</h3>
+                        <p class="card-desc">Write or paste your product criteria text. The Requirement Agent will automatically map them to mathematical and conditional rules.</p>
+                        <textarea id="requirements-text" class="form-textarea" placeholder="Example:
+- Discounted price must be strictly less than original price
+- Shipping is free when subtotal is greater than $100
+- Total is equal to subtotal plus tax plus shipping"></textarea>
+                        <button id="btn-parse-requirements" class="btn btn-primary mt-2">🔍 Parse & Save Specs</button>
+                    </div>
+
+                    <!-- Right Structured Results -->
+                    <div class="glass-card">
+                        <h3>Parsed Structured Rules</h3>
+                        <p class="card-desc">Current rules generated by Gemini and active for validation.</p>
+                        <div id="parsed-rules-container">
+                            <p class="placeholder-text">No requirements parsed yet. Paste specs and click Parse.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Test Reports -->
+            <section id="tab-reports" class="tab-content">
+                <div class="glass-card">
+                    <h3>Execution Reports (Stage 10)</h3>
+                    <p class="card-desc">Historical test run reports with healing details, data fixes, screenshots, and 3-level validation evaluations.</p>
+                    <div class="reports-list" id="reports-container">
+                        <!-- Loaded reports list -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Agent Memory -->
+            <section id="tab-memory" class="tab-content">
+                <div class="grid-2">
+                    <!-- Left: Healed Selectors -->
+                    <div class="glass-card">
+                        <h3>Learned Healed Selectors (Stage 11)</h3>
+                        <p class="card-desc">Selectors healed during tests and written to persistent memory to avoid future failures.</p>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Original Selector</th>
+                                        <th>Healed Selector</th>
+                                        <th>Intent Goal</th>
+                                        <th>Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="memory-selectors-tbody">
+                                    <!-- Memory logs -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Remediated Data -->
+                    <div class="glass-card">
+                        <h3>Remediated Test Data History</h3>
+                        <p class="card-desc">Synthesized data generated by the Data Agent to bypass database and form constraints.</p>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Goal Intent</th>
+                                        <th>Generated Fields</th>
+                                        <th>AI Rationale</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="memory-data-tbody">
+                                    <!-- Data logs -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Report Details Modal -->
+    <div id="report-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="modal-close" id="btn-close-modal">&times;</span>
+            <h2 id="modal-report-title">Report Details</h2>
+            <div class="modal-body" id="modal-report-body">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
